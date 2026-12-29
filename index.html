@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>گەشتێن کوردستانێ — دهۆک و ئامێدی</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Noto Naskh Arabic', 'Tajawal', 'sans-serif'] },
+          colors: { brand: { 50: '#ecfdf5', 400: '#34d399', 500: '#10b981', 600: '#059669' } }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { -webkit-tap-highlight-color: transparent; font-family: 'Noto Naskh Arabic', 'Tajawal', sans-serif; }
+    html[lang="en"] *, html[lang="en"] body { font-family: 'Tajawal', system-ui, sans-serif; }
+    body { overflow-x: hidden; background-attachment: fixed; line-height: 1.75; }
+    .dark body { background: radial-gradient(circle at top right, #064e3b 0%, #0f172a 45%, #020617 100%); color: #f8fafc; }
+    body { background: radial-gradient(circle at top right, #d1fae5 0%, #f1f5f9 50%, #e2e8f0 100%); color: #0f172a; }
+    .glass { background: rgba(255,255,255,0.72); backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.5); }
+    .dark .glass { background: rgba(15,23,42,0.65); border: 1px solid rgba(255,255,255,0.08); }
+    .glass-card { background: rgba(255,255,255,0.85); backdrop-filter: blur(12px); border: 1px solid rgba(15,23,42,0.06); transition: transform 0.2s ease; }
+    .dark .glass-card { background: rgba(30,41,59,0.55); border: 1px solid rgba(255,255,255,0.08); }
+    .glass-card:active { transform: scale(0.98); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tab-panel { animation: fadeSlide 0.28s ease-out; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    input[type="range"] { accent-color: #10b981; }
+    @media print {
+      header, nav, .no-print { display: none !important; }
+      body { background: #fff !important; color: #0f172a !important; padding-bottom: 0 !important; }
+      .glass-card { background: #fff !important; border: 1px solid #cbd5e1 !important; color: #0f172a !important; }
+      #tab-itinerary, #tab-budget { display: block !important; }
+      #tab-explore { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24 transition-colors duration-300">
+  <div class="max-w-lg mx-auto min-h-screen flex flex-col">
+    <header class="sticky top-0 z-40 glass px-4 py-3 shadow-sm">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20">
+            <i class="fa-solid fa-mountain-sun text-base"></i>
+          </div>
+          <div>
+            <h1 id="app-title" class="text-base font-extrabold leading-tight">گەشتێن کوردستانێ</h1>
+            <p id="app-subtitle" class="text-[11px] opacity-70 font-medium">دهۆک • زاخۆ • هەولێر • سلێمانی</p>
+          </div>
+        </div>
+        <button id="theme-toggle" onclick="toggleTheme()" class="w-8 h-8 rounded-lg flex items-center justify-center bg-slate-200/70 dark:bg-slate-800/80 text-slate-700 dark:text-amber-300 transition active:scale-90" aria-label="Toggle Theme">
+          <i id="theme-icon" class="fa-solid fa-sun text-sm"></i>
+        </button>
+      </div>
+      <div class="mt-2.5 flex items-center justify-between bg-slate-200/60 dark:bg-slate-900/60 p-1 rounded-xl">
+        <button onclick="setLanguage('ku')" data-lang="ku" class="lang-btn flex-1 py-1.5 text-xs font-bold rounded-lg transition">کوردی (بادینی)</button>
+        <button onclick="setLanguage('ar')" data-lang="ar" class="lang-btn flex-1 py-1.5 text-xs font-bold rounded-lg transition">العربية</button>
+        <button onclick="setLanguage('en')" data-lang="en" class="lang-btn flex-1 py-1.5 text-xs font-bold rounded-lg transition">English</button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-4 pt-4 space-y-5">
+      <section class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-emerald-700 via-teal-800 to-slate-950 text-white p-5 shadow-xl shadow-emerald-950/30 border border-white/10">
+        <svg viewBox="0 0 600 260" class="absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none" aria-hidden="true">
+          <defs><linearGradient id="mapFill" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#34d399" stop-opacity="0.55" /><stop offset="100%" stop-color="#0f766e" stop-opacity="0.2" /></linearGradient></defs>
+          <path d="M70,135 L118,92 L176,74 L236,42 L305,36 L372,56 L434,76 L496,105 L536,142 L505,178 L442,192 L386,216 L326,204 L268,224 L204,205 L144,188 L98,166 Z" fill="url(#mapFill)" stroke="#a7f3d0" stroke-width="2.5" stroke-linejoin="round" />
+        </svg>
+        <div class="absolute -left-6 -bottom-6 w-36 h-24 rounded-xl overflow-hidden opacity-35 rotate-[-8deg] border border-white/20 shadow-lg pointer-events-none" aria-hidden="true">
+          <svg viewBox="0 0 300 200" class="w-full h-full">
+            <rect x="0" y="0" width="300" height="66.7" fill="#d92626" />
+            <rect x="0" y="66.7" width="300" height="66.6" fill="#ffffff" />
+            <rect x="0" y="133.3" width="300" height="66.7" fill="#1e8e3e" />
+            <circle cx="150" cy="100" r="28" fill="#f4b400" />
+          </svg>
+        </div>
+        <div class="relative z-10">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 text-[11px] font-bold backdrop-blur-sm">
+              <i id="greeting-icon" class="fa-solid fa-moon text-amber-300"></i>
+              <span id="greeting-time-badge">00:00</span>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/35 border border-white/20 text-[10px] font-bold">
+              <svg viewBox="0 0 30 20" class="w-4 h-3 rounded-[2px]">
+                <rect x="0" y="0" width="30" height="6.7" fill="#d92626" />
+                <rect x="0" y="6.7" width="30" height="6.6" fill="#ffffff" />
+                <rect x="0" y="13.3" width="30" height="6.7" fill="#1e8e3e" />
+                <circle cx="15" cy="10" r="3.2" fill="#f4b400" />
+              </svg>
+              <span>کوردستان</span>
+            </span>
+          </div>
+          <h2 id="greeting-title" class="text-2xl font-extrabold leading-snug">ب خێر هاتی!</h2>
+          <p id="greeting-desc" class="text-xs text-emerald-50/95 mt-1 leading-relaxed"></p>
+        </div>
+      </section>
+
+      <section id="tab-explore" class="tab-panel space-y-4">
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="region-pills"></div>
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="category-pills"></div>
+        <div class="flex items-center justify-between px-1">
+          <h3 id="explore-heading" class="text-sm font-extrabold opacity-90">جهێن گەشتیاری</h3>
+          <span id="dest-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">0</span>
+        </div>
+        <div id="destinations-grid" class="space-y-3.5"></div>
+      </section>
+
+      <section id="tab-itinerary" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-2xl p-4 space-y-3">
+          <div class="flex items-center gap-2"><i class="fa-solid fa-route text-emerald-500"></i><h3 id="itinerary-title" class="text-base font-extrabold"></h3></div>
+          <p id="itinerary-sub" class="text-xs opacity-75"></p>
+          <div class="grid grid-cols-3 gap-2 pt-1">
+            <button onclick="selectDays(1)" data-day="1" class="day-btn py-2.5 rounded-xl text-xs font-extrabold border transition">1</button>
+            <button onclick="selectDays(2)" data-day="2" class="day-btn py-2.5 rounded-xl text-xs font-extrabold border transition">2</button>
+            <button onclick="selectDays(3)" data-day="3" class="day-btn py-2.5 rounded-xl text-xs font-extrabold border transition">3</button>
+          </div>
+        </div>
+        <div id="itinerary-output" class="space-y-3.5"></div>
+        <button onclick="exportTripPDF()" class="no-print w-full py-3 rounded-2xl bg-slate-900 dark:bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-lg">
+          <i class="fa-solid fa-file-pdf text-sm"></i><span class="pdf-btn-label"></span>
+        </button>
+      </section>
+
+      <section id="tab-budget" class="tab-panel hidden space-y-4">
+        <div class="glass-card rounded-2xl p-4 space-y-4">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2"><i class="fa-solid fa-wallet text-emerald-500"></i><h3 id="budget-title" class="text-base font-extrabold"></h3></div>
+            <div class="flex bg-slate-200/70 dark:bg-slate-800 rounded-lg p-0.5 text-[11px] font-bold">
+              <button onclick="setCurrency('IQD')" id="cur-IQD" class="px-2.5 py-1 rounded-md transition">IQD</button>
+              <button onclick="setCurrency('USD')" id="cur-USD" class="px-2.5 py-1 rounded-md transition">USD</button>
+            </div>
+          </div>
+          <div class="space-y-2">
+            <label id="lbl-tier" class="block text-xs font-bold opacity-85"></label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="selectTier('economy')" data-tier="economy" class="tier-btn py-2 px-1 rounded-xl text-[11px] font-extrabold border flex flex-col items-center gap-0.5"><i class="fa-solid fa-piggy-bank text-xs"></i><span id="tier-lbl-economy"></span></button>
+              <button type="button" onclick="selectTier('standard')" data-tier="standard" class="tier-btn py-2 px-1 rounded-xl text-[11px] font-extrabold border flex flex-col items-center gap-0.5"><i class="fa-solid fa-scale-balanced text-xs"></i><span id="tier-lbl-standard"></span></button>
+              <button type="button" onclick="selectTier('vip')" data-tier="vip" class="tier-btn py-2 px-1 rounded-xl text-[11px] font-extrabold border flex flex-col items-center gap-0.5"><i class="fa-solid fa-crown text-xs"></i><span id="tier-lbl-vip"></span></button>
+            </div>
+            <div id="tier-recommendation" class="text-[11px] bg-emerald-500/10 border border-emerald-500/20 rounded-xl px-3 py-2"></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label id="lbl-people" class="block text-xs font-bold mb-1 opacity-80"></label>
+              <div class="flex items-center gap-1.5 bg-white/80 dark:bg-slate-900/70 border border-slate-300/60 dark:border-slate-700 rounded-xl p-1">
+                <button type="button" onclick="adjustPeople(-1)" class="w-8 h-8 rounded-lg bg-slate-200/80 dark:bg-slate-800 font-extrabold text-sm">-</button>
+                <input type="number" id="inp-people" min="1" max="50" value="2" oninput="calculateBudget()" class="w-full text-center bg-transparent text-sm font-extrabold focus:outline-none" />
+                <button type="button" onclick="adjustPeople(1)" class="w-8 h-8 rounded-lg bg-emerald-600 text-white font-extrabold text-sm">+</button>
+              </div>
+            </div>
+            <div>
+              <label id="lbl-days" class="block text-xs font-bold mb-1 opacity-80"></label>
+              <input type="number" id="inp-days" min="1" max="30" value="2" oninput="calculateBudget()" class="w-full px-3 py-2 rounded-xl bg-white/80 dark:bg-slate-900/70 border border-slate-300/60 dark:border-slate-700 text-sm font-extrabold text-center" />
+            </div>
+          </div>
+          <p id="budget-scaling-note" class="text-[11px] opacity-70"></p>
+          <p id="budget-estimate-note" class="text-[11px] font-bold text-amber-600 dark:text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl px-3 py-2"></p>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1"><span id="lbl-transport"></span><span id="val-transport" class="text-emerald-500"></span></div>
+              <input type="range" id="range-transport" min="0" max="150" step="5" value="25" oninput="calculateBudget()" class="w-full" />
+              <p id="why-transport" class="text-[10.5px] opacity-70 mt-1"></p>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1"><span id="lbl-food"></span><span id="val-food" class="text-emerald-500"></span></div>
+              <input type="range" id="range-food" min="5" max="100" step="5" value="20" oninput="calculateBudget()" class="w-full" />
+              <p id="why-food" class="text-[10.5px] opacity-70 mt-1"></p>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-bold mb-1"><span id="lbl-hotel"></span><span id="val-hotel" class="text-emerald-500"></span></div>
+              <input type="range" id="range-hotel" min="0" max="300" step="10" value="60" oninput="calculateBudget()" class="w-full" />
+              <p id="why-hotel" class="text-[10.5px] opacity-70 mt-1"></p>
+            </div>
+          </div>
+        </div>
+        <div class="rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-800 text-white p-5 shadow-xl space-y-3">
+          <div>
+            <p id="lbl-total" class="text-xs font-bold text-emerald-100"></p>
+            <div id="budget-total" class="text-3xl font-extrabold mt-0.5">0 IQD</div>
+            <div id="budget-total-alt" class="text-xs font-bold text-emerald-100/90 mt-0.5">$0</div>
+          </div>
+          <div class="pt-3 border-t border-white/15 grid grid-cols-2 gap-3 text-xs">
+            <div class="bg-white/10 rounded-xl p-2.5">
+              <span id="lbl-per-person" class="block text-emerald-100/85 text-[11px]"></span>
+              <span id="budget-per-person" class="font-extrabold text-sm block mt-0.5">0</span>
+              <span id="budget-per-person-alt" class="text-[11px] text-emerald-100/80 block">0</span>
+            </div>
+            <div class="bg-white/10 rounded-xl p-2.5">
+              <span id="lbl-breakdown" class="block text-emerald-100/85 text-[11px]"></span>
+              <span id="budget-units" class="font-extrabold text-sm block mt-0.5">2 / 2</span>
+              <span id="lbl-units-sub" class="text-[10px] text-emerald-100/75 block"></span>
+            </div>
+          </div>
+        </div>
+        <button onclick="exportTripPDF()" class="no-print w-full py-3 rounded-2xl bg-slate-900 dark:bg-emerald-600 text-white text-xs font-extrabold flex items-center justify-center gap-2 shadow-lg">
+          <i class="fa-solid fa-file-pdf text-sm"></i><span class="pdf-btn-label"></span>
+        </button>
+      </section>
+    </main>
+
+    <nav class="fixed bottom-0 inset-x-0 z-50 glass border-t border-slate-200/50 dark:border-white/10">
+      <div class="max-w-lg mx-auto grid grid-cols-3 h-16">
+        <button onclick="switchTab('explore')" data-tab="explore" class="nav-btn flex flex-col items-center justify-center gap-1"><i class="fa-solid fa-compass text-lg"></i><span id="nav-explore" class="text-[11px] font-bold"></span></button>
+        <button onclick="switchTab('itinerary')" data-tab="itinerary" class="nav-btn flex flex-col items-center justify-center gap-1"><i class="fa-solid fa-calendar-days text-lg"></i><span id="nav-itinerary" class="text-[11px] font-bold"></span></button>
+        <button onclick="switchTab('budget')" data-tab="budget" class="nav-btn flex flex-col items-center justify-center gap-1"><i class="fa-solid fa-calculator text-lg"></i><span id="nav-budget" class="text-[11px] font-bold"></span></button>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    const USD_TO_IQD = 1500;
+    let currentLang = 'ku', currentRegion = 'all', currentCategory = 'all', currentDays = 2, currentCurrency = 'IQD', currentTier = 'standard';
+
+    const tierPresets = {
+      economy: { transport: 15, food: 10, hotel: 25, ku: '💰 پێشنیارا ئابووری: بەنداڤا دهۆکێ، زاويتە، پڕا دەلال و قەڵا ئامێدیێ.', ar: '💰 اقتراح اقتصادي: سد دهوك، زاويته، جسر دلال والعمادية.', en: '💰 Economy: Duhok Dam, Zawita, Dalal Bridge & Amedi.' },
+      standard: { transport: 25, food: 20, hotel: 60, ku: '⭐ پێشنیارا ناڤەندی: سۆلاڤ، سەرسەنگ، گەلی عەلی بەگ و بێخاڵ.', ar: '⭐ اقتراح متوسط: سولاف، سرسنك، كلي علي بك وبيخال.', en: '⭐ Standard: Sulav, Sarsang, Gali Ali Beg & Bekhal.' },
+      vip: { transport: 60, food: 45, hotel: 150, ku: '👑 پێشنیارا VIP: چیایێ کۆڕەک، هۆتێلێن ۵ ستێرک و دەریاچەیا دۆکان.', ar: '👑 اقتراح VIP: جبل كورك، فنادق 5 نجوم وبحيرة دوكان.', en: '👑 VIP: Korek Resort, 5-star stays & Dukan Lake.' }
+    };
+
+    const i18n = {
+      ku: {
+        dir: 'rtl', title: 'گەشتێن کوردستانێ', subtitle: 'دهۆک • زاخۆ • هەولێر • سلێمانی',
+        greetings: { early: 'شەڤ باش، گەشتیار!', morning: 'سپێدە باش، گەشتیار!', afternoon: 'نیڤرۆ و ئێڤارا تە باش، گەشتیار!', evening: 'شەڤ باش، گەشتیار!' },
+        greetingDesc: 'رێبەرێ تە یێ تەمام بۆ گەڕانێ د جوانترین جهێن کوردستانێ دا.', exploreHeading: 'جهێن گەشتیاری',
+        regions: { all: 'هەمی دەڤەر', duhok: 'دهۆک و ئامێدی', zakho: 'زاخۆ', erbil: 'هەولێر و ئاکرێ', suli: 'سلێمانی' },
+        categories: { all: 'هەمی', nature: 'سروشت', historical: 'مێژوویی', resorts: 'سەیرانگەهـ', cafes: 'کافێ و خوارنگەهـ' },
+        mapsBtn: 'نەخشەیێ Google', waBtn: 'پرسیار ل WhatsApp', waMsg: 'سڵاڤ، پرسیارەک دەربارەی: ',
+        nav: { explore: 'گەڕان', itinerary: 'بەرنامە', budget: 'مەسرەف' },
+        itineraryTitle: 'دروستکەرێ بەرنامەیێ گەشتێ', itinerarySub: 'ژمارەیا رۆژان هەلبژێرە.',
+        dayLabel: (d) => ${d} رۆژ, dayHeader: (d) => رۆژا ${d},
+        slots: { morning: 'سپێدێ', afternoon: 'پشتی نیڤرۆ', evening: 'ئێڤاری و شەڤ' },
+        budgetTitle: 'حسابکەرێ مەسرەفێ', tierLabel: 'ئاستێ داهاتی / بودجا تە',
+        tiers: { economy: 'ئابووری', standard: 'ناڤەندی', vip: 'VIP / تایبەت' },
+        people: 'ژمارەیا گەشتیاران', days: 'ژمارەیا رۆژان',
+        scalingNote: '• هەمی مەزاختن ئێکسەر ل دویڤ ژمارەیا تاکەکەسان دهێنە لێکدان.',
+        transport: 'هاتن و چوون', food: 'خوارن', hotel: 'ئۆتێل',
+        whyTransport: (u) => بۆچی ${u} / کەس؟ بەنزین و رێکێن چیایی.,
+        whyFood: (u) => بۆچی ${u} / کەس؟ خوارنێن رۆژانە.,
+        whyHotel: (u, n) => بۆچی ${u} / شەڤ؟ مانەڤە (${n} شەڤ).,
+        estimateNote: '⚠️ تێبینی: ئەڤ مەزاختنە تەنێ تەخمینی نە و پارەکێ سنووردار نینە.',
+        total: 'کۆیێ گشتی یێ گرۆپێ', perPerson: 'تێچوویێ هەر کەسەکێ', breakdown: 'کەس / رۆژ',
+        unitsSub: (p, d) => ${p} کەس • ${d} رۆژ, pdfBtn: 'دەرئینانا پیلان و مەسرەفان وەک PDF'
+      },
+      ar: {
+        dir: 'rtl', title: 'سياحة كوردستان', subtitle: 'دهوك • زاخو • أربيل • السليمانية',
+        greetings: { early: 'مساء الخير!', morning: 'صباح الخير!', afternoon: 'مساء الخير!', evening: 'مساء النور!' },
+        greetingDesc: 'دليلك الشامل لاستكشاف أجمل الوجهات السياحية في كوردستان.', exploreHeading: 'الوجهات السياحية',
+        regions: { all: 'كل المناطق', duhok: 'دهوك والعمادية', zakho: 'زاخو', erbil: 'أربيل وعقرة', suli: 'السليمانية' },
+        categories: { all: 'الكل', nature: 'طبيعة', historical: 'تاريخية', resorts: 'مصايف', cafes: 'مطاعم وكافيهات' },
+        mapsBtn: 'خرائط Google', waBtn: 'واتساب', waMsg: 'مرحباً، استفسار عن: ',
+        nav: { explore: 'استكشاف', itinerary: 'البرنامج', budget: 'الميزانية' },
+        itineraryTitle: 'مخطط برنامج الرحلة', itinerarySub: 'اختر عدد الأيام.',
+        dayLabel: (d) => ${d} أيام, dayHeader: (d) => اليوم ${d},
+        slots: { morning: 'صباحاً', afternoon: 'بعد الظهر', evening: 'مساءً' },
+        budgetTitle: 'حاسبة الميزانية', tierLabel: 'اختر مستوى الدخل / الميزانية',
+        tiers: { economy: 'اقتصادي', standard: 'متوسط', vip: 'VIP' },
+        people: 'عدد المسافرين', days: 'عدد الأيام',
+        scalingNote: '• جميع التكاليف تضرب مباشرة بعدد الأشخاص.',
+        transport: 'المواصلات', food: 'الطعام', hotel: 'الفندق',
+        whyTransport: (u) => لماذا ${u} / شخص؟ الوقود والتنقل.,
+        whyFood: (u) => لماذا ${u} / شخص؟ وجبات اليوم.,
+        whyHotel: (u, n) => لماذا ${u} / ليلة؟ الإقامة (${n} ليلة).,
+        estimateNote: '⚠️ ملاحظة: هذه التكاليف تقديرية وليست سعراً محدوداً.',
+        total: 'إجمالي ميزانية المجموعة', perPerson: 'تكلفة الشخص الواحد', breakdown: 'أشخاص / أيام',
+        unitsSub: (p, d) => ${p} شخص • ${d} يوم, pdfBtn: 'تصدير PDF'
+      },
+      en: {
+        dir: 'ltr', title: 'Kurdistan Trip', subtitle: 'Duhok • Zakho • Erbil • Sulaymaniyah',
+        greetings: { early: 'Good evening!', morning: 'Good morning!', afternoon: 'Good afternoon!', evening: 'Good evening!' },
+        greetingDesc: 'Your complete guide to Kurdistan destinations.', exploreHeading: 'Top Destinations',
+        regions: { all: 'All Regions', duhok: 'Duhok & Amedi', zakho: 'Zakho', erbil: 'Erbil & Akre', suli: 'Sulaymaniyah' },
+        categories: { all: 'All', nature: 'Nature', historical: 'Historical', resorts: 'Resorts', cafes: 'Cafes & Food' },
+        mapsBtn: 'Google Maps', waBtn: 'WhatsApp', waMsg: 'Hello, inquiry about: ',
+        nav: { explore: 'Explore', itinerary: 'Itinerary', budget: 'Budget' },
+        itineraryTitle: 'Trip Itinerary Builder', itinerarySub: 'Select number of days.',
+        dayLabel: (d) => ${d} Days, dayHeader: (d) => Day ${d},
+        slots: { morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening' },
+        budgetTitle: 'Budget Calculator', tierLabel: 'Choose Income / Budget Tier',
+        tiers: { economy: 'Economy', standard: 'Standard', vip: 'VIP' },
+        people: 'Travelers', days: 'Days',
+        scalingNote: '• All costs scale directly per traveler.',
+        transport: 'Transport', food: 'Food', hotel: 'Stay',
+        whyTransport: (u) => Why ${u} / person? Fuel & routes.,
+        whyFood: (u) => Why ${u} / person? Daily meals.,
+        whyHotel: (u, n) => Why ${u} / night? Stay (${n} night(s)).,
+        estimateNote: '⚠️ Note: Estimates only, not a fixed or limited price.',
+        total: 'Total Group Budget', perPerson: 'Cost Per Person', breakdown: 'Travelers / Days',
+        unitsSub: (p, d) => ${p} traveler(s) • ${d} day(s), pdfBtn: 'Export PDF'
+      }
+    };
+
+    const destinations = [
+      { id: 'amedi', region: 'duhok', category: 'historical', gradient: 'from-emerald-900 via-teal-800 to-amber-900', badge: 'fa-landmark', maps: 'https://www.google.com/maps/search/?api=1&query=Amedi+Citadel+Kurdistan', ku: { name: 'قەڵا ئامێدیێ', loc: 'ئامێدی', desc: 'باژێڕەکێ کەڤنار ل سەر چیایەکێ بلند ب دیمەنێن سەرسوڕهێنەر.' }, ar: { name: 'قلعة العمادية', loc: 'العمادية', desc: 'مدينة تاريخية فوق هضبة جبلية بإطلالات خلابة.' }, en: { name: 'Amedi Citadel', loc: 'Amedi', desc: 'Historic hilltop town in Badinan with dramatic views.' } },
+      { id: 'sulav', region: 'duhok', category: 'resorts', gradient: 'from-emerald-800 via-cyan-900 to-slate-900', badge: 'fa-water', maps: 'https://www.google.com/maps/search/?api=1&query=Sulav+Resort+Amedi', ku: { name: 'سەیرانگەها سۆلاڤێ', loc: 'ئامێدی', desc: 'تاڤگە و ئاڤەکا سار ل بنارێ ئامێدیێ بۆ خێزانان.' }, ar: { name: 'مصيف سولاف', loc: 'العمادية', desc: 'شلالات ومياه باردة قرب العمادية مناسبة للعائلات.' }, en: { name: 'Sulav Resort', loc: 'Amedi', desc: 'Cascading waterfalls below Amedi ideal for families.' } },
+      { id: 'duhok-dam', region: 'duhok', category: 'nature', gradient: 'from-teal-900 via-emerald-900 to-slate-900', badge: 'fa-mountain', maps: 'https://www.google.com/maps/search/?api=1&query=Duhok+Dam', ku: { name: 'بەنداڤا دهۆکێ', loc: 'دهۆک', desc: 'جهەکێ ئارام بۆ پیاسەکرنێ و دیتنا رۆژئاڤابوونێ.' }, ar: { name: 'سد دهوك', loc: 'دهوك', desc: 'مكان هادئ للتنزه ومشاهدة الغروب.' }, en: { name: 'Duhok Dam', loc: 'Duhok', desc: 'Peaceful lakeside spot for walks and sunsets.' } },
+      { id: 'dalal', region: 'zakho', category: 'historical', gradient: 'from-slate-900 via-sky-950 to-amber-900', badge: 'fa-bridge-water', maps: 'https://www.google.com/maps/search/?api=1&query=Dalal+Bridge+Zakho', ku: { name: 'پڕا دەلال', loc: 'زاخۆ', desc: 'سیمبۆلا مێژوویی یا زاخۆ ل سەر رووبارێ خابووری.' }, ar: { name: 'جسر دلال', loc: 'زاخو', desc: 'رمز زاخو التاريخي على نهر الخابور.' }, en: { name: 'Dalal Bridge', loc: 'Zakho', desc: 'Iconic stone bridge in Zakho over the Khabur river.' } },
+      { id: 'zakho-corniche', region: 'zakho', category: 'cafes', gradient: 'from-sky-900 via-slate-900 to-emerald-950', badge: 'fa-mug-hot', maps: 'https://www.google.com/maps/search/?api=1&query=Zakho+Corniche', ku: { name: 'کۆرنیشێ زاخۆ و کافێ', loc: 'زاخۆ', desc: 'رۆنشتن و قەهوە ل سەر ئاڤێ د شەڤێن هاڤینێ دا.' }, ar: { name: 'كورنيش زاخو والمقاهي', loc: 'زاخو', desc: 'جلسات ومقاهٍ على النهر في أمسيات زاخو.' }, en: { name: 'Zakho Corniche & Cafes', loc: 'Zakho', desc: 'Riverside walkways and evening cafes in Zakho.' } },
+      { id: 'bekhal', region: 'erbil', category: 'nature', gradient: 'from-cyan-950 via-teal-900 to-stone-900', badge: 'fa-droplet', maps: 'https://www.google.com/maps/search/?api=1&query=Bekhal+Waterfall+Rawanduz', ku: { name: 'تاڤگەیا بێخاڵ و گەلی عەلی بەگ', loc: 'هەولێر', desc: 'تاڤگە و دۆلێن سار و بلند ل دەڤەرا سۆران.' }, ar: { name: 'شلال بيخال وكلي علي بك', loc: 'أربيل', desc: 'شلالات ومضيق جبلي شهير في منطقة سوران.' }, en: { name: 'Bekhal & Gali Ali Beg', loc: 'Erbil', desc: 'Famous canyon waterfalls and cool mountain air.' } },
+      { id: 'erbil', region: 'erbil', category: 'historical', gradient: 'from-amber-950 via-orange-900 to-stone-900', badge: 'fa-monument', maps: 'https://www.google.com/maps/search/?api=1&query=Erbil+Citadel', ku: { name: 'قەڵا هەولێرێ', loc: 'هەولێر', desc: 'شوونوارێ کەڤنار یێ یۆنسکۆ ل ناڤەندا هەولێرێ.' }, ar: { name: 'قلعة أربيل', loc: 'أربيل', desc: 'تراث عالمي لليونسكو في قلب أربيل.' }, en: { name: 'Erbil Citadel', loc: 'Erbil', desc: 'UNESCO World Heritage citadel in central Erbil.' } },
+      { id: 'akre', region: 'erbil', category: 'resorts', gradient: 'from-stone-900 via-emerald-950 to-amber-900', badge: 'fa-mountain-city', maps: 'https://www.google.com/maps/search/?api=1&query=Akre+Kurdistan', ku: { name: 'چیایێ ئاکرێ و سەیرانگەهـ', loc: 'ئاکرێ', desc: 'دیمەنێن چیایی و شەڤێن رووناک ل ئاکرێ.' }, ar: { name: 'جبل عقرة والمصايف', loc: 'عقرة', desc: 'إطلالات جبلية ومشاهد رائعة في عقرة.' }, en: { name: 'Akre Cliffs & Resorts', loc: 'Akre', desc: 'Dramatic cliffside views and mountain retreats.' } },
+      { id: 'dukan', region: 'suli', category: 'nature', gradient: 'from-slate-900 via-teal-900 to-blue-950', badge: 'fa-water', maps: 'https://www.google.com/maps/search/?api=1&query=Dukan+Lake+Sulaymaniyah', ku: { name: 'دەریاچەیا دۆکانێ', loc: 'سلێمانی', desc: 'مەزنترین دەریاچە ل کوردستانێ بۆ بەلەم و پشوودانێ.' }, ar: { name: 'بحيرة دوكان', loc: 'السليمانية', desc: 'أكبر بحيرة في كوردستان للقوارب والاستجمام.' }, en: { name: 'Dukan Lake', loc: 'Sulaymaniyah', desc: 'Largest lake in Kurdistan for boats and relaxation.' } },
+      { id: 'suli-cafes', region: 'suli', category: 'cafes', gradient: 'from-emerald-950 via-slate-900 to-teal-900', badge: 'fa-utensils', maps: 'https://www.google.com/maps/search/?api=1&query=Sulaymaniyah+restaurants', ku: { name: 'خوارنگەهـ و کافێن سلێمانیێ', loc: 'سلێمانی', desc: 'خوارنێن کوردەواری و قەهوەخانەیێن کەلتووری.' }, ar: { name: 'مطاعم ومقاهي السليمانية', loc: 'السليمانية', desc: 'أطباق كردية ومقاهٍ ثقافية متنوعة.' }, en: { name: 'Sulaymaniyah Cafes & Dining', loc: 'Sulaymaniyah', desc: 'Kurdish dishes and cultural coffee houses.' } }
+    ];
+
+    const itineraryData = [
+      { ku: { morning: 'قەڵا ئامێدیێ و گەڕانا ناڤ بازاری', afternoon: 'سەیرانگەها سۆلاڤێ و فراڤین', evening: 'بەنداڤا دهۆکێ و ئێڤاریەکا ئارام' }, ar: { morning: 'قلعة العمادية وجولة في السوق', afternoon: 'مصيف سولاف والغداء', evening: 'سد دهوك وأمسية هادئة' }, en: { morning: 'Amedi Citadel & old bazaar walk', afternoon: 'Sulav Resort & lunch', evening: 'Duhok Dam sunset views' } },
+      { ku: { morning: 'پڕا دەلال ل زاخۆ', afternoon: 'چیایێ ئاکرێ و دیمەنێن بلند', evening: 'کۆرنیشێ زاخۆ و کافێ' }, ar: { morning: 'جسر دلال في زاخو', afternoon: 'جبل عقرة والإطلالات', evening: 'كورنيش زاخو والمقاهي' }, en: { morning: 'Dalal Bridge in Zakho', afternoon: 'Akre mountain viewpoints', evening: 'Zakho Corniche & cafes' } },
+      { ku: { morning: 'گەلی عەلی بەگ و تاڤگەیا بێخاڵ', afternoon: 'چیایێ کۆڕەک یان دەریاچەیا دۆکانێ', evening: 'قەڵا هەولێرێ و خوارنگەهـ' }, ar: { morning: 'كلي علي بك وشلال بيخال', afternoon: 'جبل كورك أو بحيرة دوكان', evening: 'قلعة أربيل والعشاء' }, en: { morning: 'Gali Ali Beg & Bekhal waterfall', afternoon: 'Korek or Dukan Lake', evening: 'Erbil Citadel & dinner' } }
+    ];
+
+    function updateGreeting() {
+      const h = new Date().getHours(), t = i18n[currentLang], icon = document.getElementById('greeting-icon');
+      const key = h < 5 ? 'early' : h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening';
+      icon.className = h >= 5 && h < 12 ? 'fa-solid fa-sun text-amber-300' : 'fa-solid fa-moon text-amber-300';
+      document.getElementById('greeting-title').textContent = t.greetings[key];
+      document.getElementById('greeting-desc').textContent = t.greetingDesc;
+      document.getElementById('greeting-time-badge').textContent = new Date().toLocaleTimeString(currentLang === 'en' ? 'en-US' : 'ar-IQ', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang; const t = i18n[lang];
+      document.documentElement.lang = lang; document.documentElement.dir = t.dir;
+      ['app-title','app-subtitle','explore-heading','itinerary-title','itinerary-sub','budget-title','lbl-tier','lbl-people','lbl-days','budget-scaling-note','budget-estimate-note','lbl-total','lbl-per-person','lbl-breakdown'].forEach(id => {
+        const map = { 'app-title': t.title, 'app-subtitle': t.subtitle, 'explore-heading': t.exploreHeading, 'itinerary-title': t.itineraryTitle, 'itinerary-sub': t.itinerarySub, 'budget-title': t.budgetTitle, 'lbl-tier': t.tierLabel, 'lbl-people': t.people, 'lbl-days': t.days, 'budget-scaling-note': t.scalingNote, 'budget-estimate-note': t.estimateNote, 'lbl-total': t.total, 'lbl-per-person': t.perPerson, 'lbl-breakdown': t.breakdown };
+        document.getElementById(id).textContent = map[id];
+      });
+      document.getElementById('nav-explore').textContent = t.nav.explore;
+      document.getElementById('nav-itinerary').textContent = t.nav.itinerary;
+      document.getElementById('nav-budget').textContent = t.nav.budget;
+      document.getElementById('tier-lbl-economy').textContent = t.tiers.economy;
+      document.getElementById('tier-lbl-standard').textContent = t.tiers.standard;
+      document.getElementById('tier-lbl-vip').textContent = t.tiers.vip;
+      document.getElementById('lbl-transport').innerHTML = <i class="fa-solid fa-car text-emerald-500 me-1"></i> ${t.transport};
+      document.getElementById('lbl-food').innerHTML = <i class="fa-solid fa-utensils text-emerald-500 me-1"></i> ${t.food};
+      document.getElementById('lbl-hotel').innerHTML = <i class="fa-solid fa-bed text-emerald-500 me-1"></i> ${t.hotel};
+      document.querySelectorAll('.day-btn').forEach(b => b.textContent = t.dayLabel(Number(b.dataset.day)));
+      document.querySelectorAll('.pdf-btn-label').forEach(el => el.textContent = t.pdfBtn);
+      document.querySelectorAll('.lang-btn').forEach(b => b.className = b.dataset.lang === lang ? 'lang-btn flex-1 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 text-white' : 'lang-btn flex-1 py-1.5 text-xs font-bold rounded-lg opacity-70');
+      updateGreeting(); renderRegions(); renderCategories(); renderDestinations(); renderItinerary(); updateTierUI(); calculateBudget();
+    }
+
+    function selectTier(tier) {
+      currentTier = tier; const p = tierPresets[tier];
+      document.getElementById('range-transport').value = p.transport;
+      document.getElementById('range-food').value = p.food;
+      document.getElementById('range-hotel').value = p.hotel;
+      updateTierUI(); calculateBudget();
+    }
+
+    function updateTierUI() {
+      document.querySelectorAll('.tier-btn').forEach(b => b.className = b.dataset.tier === currentTier ? 'tier-btn py-2 px-1 rounded-xl text-[11px] font-extrabold border border-emerald-500 bg-emerald-600 text-white flex flex-col items-center gap-0.5' : 'tier-btn py-2 px-1 rounded-xl text-[11px] font-extrabold border border-slate-300/60 dark:border-slate-700 opacity-75 flex flex-col items-center gap-0.5');
+      document.getElementById('tier-recommendation').textContent = tierPresets[currentTier][currentLang];
+    }
+
+    function renderRegions() {
+      const regs = i18n[currentLang].regions;
+      document.getElementById('region-pills').innerHTML = Object.entries(regs).map(([k, l]) => <button onclick="currentRegion='${k}';renderRegions();renderDestinations();" class="px-3.5 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap ${currentRegion===k?'bg-teal-600 text-white':'glass-card opacity-80'}">${l}</button>).join('');
+    }
+
+    function renderCategories() {
+      const cats = i18n[currentLang].categories;
+      document.getElementById('category-pills').innerHTML = Object.entries(cats).map(([k, l]) => <button onclick="currentCategory='${k}';renderCategories();renderDestinations();" class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap ${currentCategory===k?'bg-emerald-600 text-white':'glass-card opacity-80'}">${l}</button>).join('');
+    }
+
+    function renderDestinations() {
+      const t = i18n[currentLang];
+      const list = destinations.filter(d => (currentRegion === 'all' || d.region === currentRegion) && (currentCategory === 'all' || d.category === currentCategory));
+      document.getElementById('dest-count').textContent = list.length;
+      document.getElementById('destinations-grid').innerHTML = list.map(d => {
+        const info = d[currentLang];
+        const wa = https://wa.me/9647517021714?text=${encodeURIComponent(t.waMsg + info.name)};
+        return <article class="glass-card rounded-2xl overflow-hidden"><div class="h-24 bg-gradient-to-r ${d.gradient} p-4 flex items-end justify-between text-white"><div><span class="text-[10px] font-bold bg-black/35 px-2 py-0.5 rounded-full">${info.loc}</span><h4 class="text-lg font-extrabold">${info.name}</h4></div><span class="text-[10px] font-bold bg-white/20 px-2 py-1 rounded-lg">${t.categories[d.category]}</span></div><div class="p-4 space-y-3"><p class="text-xs opacity-85">${info.desc}</p><div class="grid grid-cols-2 gap-2"><a href="${d.maps}" target="_blank" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold"><i class="fa-solid fa-map-location-dot"></i>${t.mapsBtn}</a><a href="${wa}" target="_blank" class="flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-slate-200/80 dark:bg-slate-700/70 text-xs font-bold"><i class="fa-brands fa-whatsapp text-emerald-500"></i>${t.waBtn}</a></div></div></article>;
+      }).join('');
+    }
+
+    function selectDays(d) {
+      currentDays = d;
+      document.querySelectorAll('.day-btn').forEach(b => b.className = Number(b.dataset.day) === d ? 'day-btn py-2.5 rounded-xl text-xs font-extrabold border border-emerald-500 bg-emerald-600 text-white' : 'day-btn py-2.5 rounded-xl text-xs font-extrabold border border-slate-300/60 dark:border-slate-700 opacity-75');
+      renderItinerary();
+    }
+
+    function renderItinerary() {
+      const t = i18n[currentLang];
+      document.getElementById('itinerary-output').innerHTML = itineraryData.slice(0, currentDays).map((item, i) => {
+        const p = item[currentLang];
+        return <div class="glass-card rounded-2xl p-4 space-y-2"><h4 class="text-sm font-extrabold border-b border-white/10 pb-1.5">${t.dayHeader(i+1)}</h4><div class="text-xs space-y-1.5"><div><strong>${t.slots.morning}:</strong> ${p.morning}</div><div><strong>${t.slots.afternoon}:</strong> ${p.afternoon}</div><div><strong>${t.slots.evening}:</strong> ${p.evening}</div></div></div>;
+      }).join('');
+    }
+
+    function adjustPeople(delta) {
+      const inp = document.getElementById('inp-people');
+      inp.value = Math.min(50, Math.max(1, (Number(inp.value) || 1) + delta));
+      calculateBudget();
+    }
+
+    function formatMoney(usd, cur) {
+      return cur === 'USD' ? '$' + Math.round(usd).toLocaleString('en-US') : Math.round(usd * USD_TO_IQD).toLocaleString('en-US') + ' IQD';
+    }
+
+    function setCurrency(cur) {
+      currentCurrency = cur;
+      document.getElementById('cur-IQD').className = cur === 'IQD' ? 'px-2.5 py-1 rounded-md bg-emerald-600 text-white' : 'px-2.5 py-1 rounded-md opacity-70';
+      document.getElementById('cur-USD').className = cur === 'USD' ? 'px-2.5 py-1 rounded-md bg-emerald-600 text-white' : 'px-2.5 py-1 rounded-md opacity-70';
+      calculateBudget();
+    }
+
+    function calculateBudget() {
+      const people = Math.max(1, Number(document.getElementById('inp-people').value) || 1);
+      const days = Math.max(1, Number(document.getElementById('inp-days').value) || 1);
+      const tr = Number(document.getElementById('range-transport').value) || 0;
+      const fd = Number(document.getElementById('range-food').value) || 0;
+      const ht = Number(document.getElementById('range-hotel').value) || 0;
+      const nights = Math.max(0, days - 1);
+      const trTot = tr * days * people, fdTot = fd * days * people, htTot = ht * nights * people;
+      const total = trTot + fdTot + htTot, perPerson = (tr * days) + (fd * days) + (ht * nights);
+      const alt = currentCurrency === 'IQD' ? 'USD' : 'IQD', t = i18n[currentLang];
+      document.getElementById('val-transport').textContent = formatMoney(trTot, currentCurrency);
+      document.getElementById('val-food').textContent = formatMoney(fdTot, currentCurrency);
+      document.getElementById('val-hotel').textContent = formatMoney(htTot, currentCurrency);
+      document.getElementById('why-transport').textContent = t.whyTransport(formatMoney(tr, currentCurrency));
+      document.getElementById('why-food').textContent = t.whyFood(formatMoney(fd, currentCurrency));
+      document.getElementById('why-hotel').textContent = t.whyHotel(formatMoney(ht, currentCurrency), nights);
+      document.getElementById('budget-total').textContent = formatMoney(total, currentCurrency);
+      document.getElementById('budget-total-alt').textContent = formatMoney(total, alt);
+      document.getElementById('budget-per-person').textContent = formatMoney(perPerson, currentCurrency);
+      document.getElementById('budget-per-person-alt').textContent = formatMoney(perPerson, alt);
+      document.getElementById('budget-units').textContent = ${people} / ${days};
+      document.getElementById('lbl-units-sub').textContent = t.unitsSub(people, days);
+    }
+
+    function exportTripPDF() { window.print(); }
+    function switchTab(tab) {
+      ['explore','itinerary','budget'].forEach(t => document.getElementById(tab-${t}).classList.toggle('hidden', t !== tab));
+      document.querySelectorAll('.nav-btn').forEach(b => b.className = b.dataset.tab === tab ? 'nav-btn flex flex-col items-center justify-center gap-1 text-emerald-600 dark:text-emerald-400' : 'nav-btn flex flex-col items-center justify-center gap-1 opacity-55');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function toggleTheme() {
+      const dark = document.documentElement.classList.toggle('dark');
+      document.getElementById('theme-icon').className = dark ? 'fa-solid fa-sun text-sm' : 'fa-solid fa-moon text-sm';
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage('ku'); selectDays(2); selectTier('standard'); setCurrency('IQD'); switchTab('explore');
+    });
+  </script>
+</body>
+</html>
